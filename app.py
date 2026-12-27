@@ -38,12 +38,14 @@ def discovery():
                     manager_review boolean NOT NULL DEFAULT false,
                     head_review boolean NOT NULL DEFAULT false
                 )""")
-                cur.execute("""SELECT title, official_url, scope_summary, disclosure_rules, reward_terms, expires_at
-                    FROM discovery_reviews WHERE worker_review AND manager_review AND head_review
+                cur.execute("ALTER TABLE discovery_reviews ADD COLUMN IF NOT EXISTS availability text NOT NULL DEFAULT 'pending' CHECK (availability IN ('pending','active','claimed','closed'))")
+                cur.execute("ALTER TABLE discovery_reviews ADD COLUMN IF NOT EXISTS payout_authorized boolean NOT NULL DEFAULT false")
+                cur.execute("""SELECT title, official_url, scope_summary, disclosure_rules, reward_terms, expires_at, reviewed_at, payout_authorized
+                    FROM discovery_reviews WHERE worker_review AND manager_review AND head_review AND availability = 'active'
                     AND expires_at > now() AND reviewed_at > now() - interval '7 days'
                     ORDER BY expires_at LIMIT 100""")
                 rows=cur.fetchall()
-        return jsonify(quests=[dict(zip(("title","official_url","scope_summary","disclosure_rules","reward_terms","expires_at"),r)) for r in rows], source_sync="not_configured", payments="not_enabled")
+        return jsonify(quests=[dict(zip(("title","official_url","scope_summary","disclosure_rules","reward_terms","expires_at","reviewed_at","payout_authorized"),r)) for r in rows], source_sync="not_configured", payments="not_enabled")
     except Exception:
         app.logger.exception("Discovery unavailable")
         return jsonify(error="Discovery unavailable"),503
