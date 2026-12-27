@@ -49,3 +49,29 @@ def discovery():
     except Exception:
         app.logger.exception("Discovery unavailable")
         return jsonify(error="Discovery unavailable"),503
+
+# Read-only provider diagnostic; never publishes or returns raw provider data.
+import time
+import threading
+from lean_discovery import probe
+_lean_lock = threading.Lock()
+_lean_cache = {"until": 0, "result": None, "code": 503}
+
+@app.get("/api/sources/lean/status")
+def lean_status():
+    if not _lean_lock.acquire(blocking=False):
+        return jsonify(source="Lean Client", status="checking"), 202
+    try:
+        if time.monotonic() >= _lean_cache["until"]:
+            try:
+                probe()
+                result = {"source":"Lean Client","status":"response_received","publication":"manual_review_required"}
+                code = 200
+            except Exception:
+                app.logger.warning("Lean proof directory diagnostic failed")
+                result = {"source":"Lean Client","status":"unavailable","publication":"disabled"}
+                code = 503
+            _lean_cache.update(until=time.monotonic()+300,result=result,code=code)
+        return jsonify(_lean_cache["result"]), _lean_cache["code"]
+    finally:
+        _lean_lock.release()
