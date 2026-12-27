@@ -1,2 +1,2 @@
 # Design
-Founder approved authentic monochrome green-on-black 1990s BBS reference and requested improved readability. Use clear system monospace, legible ASCII wordmark, compact headings, numbered clickable navigation, responsive spacing and genuine status messages. Preserve existing functionality. No fake terminal activity or decorative artwork. Browser regression testing required.
+Founder requests classic Windows desktop with an open Qwst.exe command prompt. Teal desktop, gray beveled window, navy title bar, classic clickable navigation, black terminal interior with readable green monospace and ASCII branding. Preserve functionality and responsive layout. Title-bar glyphs decorative only. No fabricated activity. Browser testing and founder approval required.
