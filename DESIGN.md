@@ -1,2 +1,2 @@
 # Design
-Founder approved underground first, retro second. Obsidian #080A09, carbon #171B18, phosphor #80E89A, silver #B8BDB9, amber #C8A45D. Monospace, restrained borders, numbered navigation, genuine system status. Preserve existing layout and functionality; no fake terminal activity or decorative hacker imagery. Mobile compatibility required. Founder approves redesigns.
+Founder prefers original Genesis retro teal desktop, beveled gray window, navy title bar and original navigation. Content panes use restrained dark command terminal styling, green monospace text and genuine status messages. Preserve functionality and layout. No fake terminal activity or decorative hacker imagery. Mobile compatibility required. Founder approves redesigns.
