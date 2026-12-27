@@ -1,2 +1,2 @@
 # Design
-Founder prefers original Genesis retro teal desktop, beveled gray window, navy title bar and original navigation. Content panes use restrained dark command terminal styling, green monospace text and genuine status messages. Preserve functionality and layout. No fake terminal activity or decorative hacker imagery. Mobile compatibility required. Founder approves redesigns.
+Founder approved authentic monochrome green-on-black 1990s BBS reference and requested improved readability. Use clear system monospace, legible ASCII wordmark, compact headings, numbered clickable navigation, responsive spacing and genuine status messages. Preserve existing functionality. No fake terminal activity or decorative artwork. Browser regression testing required.
