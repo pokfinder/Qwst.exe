@@ -1,0 +1,2 @@
+# Lean integration
+Read-only proof directory connector: lean_discovery.py. Run python lean_discovery.py in a controlled environment with outbound HTTPS. Verify handshake, advertised schema, response, official sponsor scope, reward eligibility and freshness before publication. Raw response is untrusted. No automatic publication, wallet operations or settlement. Live connection not yet tested. Commercial permission and fee sharing pending. Existing UI unchanged.
